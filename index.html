@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Puzzle Master - Sliding Puzzle Game</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <div class="logo-circle">
+          <span class="logo-text">PM</span>
+        </div>
+      </div>
+      <div class="loading-text">Loading Puzzle Master...</div>
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="app" class="app">
+    <!-- Navigation Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="app-logo">
+            <div class="logo-icon">🧩</div>
+            <div class="logo-text">
+              <span class="logo-title">Puzzle Master</span>
+              <span class="logo-subtitle">Brain Training</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="settings-btn" aria-label="Settings">
+            <span class="icon">⚙️</span>
+          </button>
+          <button class="icon-btn" id="stats-btn" aria-label="Statistics">
+            <span class="icon">📊</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Home Screen -->
+      <section id="home-screen" class="screen active">
+        <div class="hero-section">
+          <div class="hero-content">
+            <h1 class="hero-title">Train Your Brain</h1>
+            <p class="hero-subtitle">Challenge yourself with our premium sliding puzzle experience</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-value" id="total-games">0</div>
+              <div class="stat-label">Total Games</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="best-time">00:00</div>
+              <div class="stat-label">Best Time</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="win-rate">0%</div>
+              <div class="stat-label">Win Rate</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-modes">
+          <h2 class="section-title">Game Modes</h2>
+          <div class="mode-grid">
+            <div class="mode-card" data-mode="classic">
+              <div class="mode-icon">🎯</div>
+              <h3>Classic</h3>
+              <p>Solve puzzles with unlimited time</p>
+              <div class="mode-badge">Recommended</div>
+            </div>
+            <div class="mode-card" data-mode="time-attack">
+              <div class="mode-icon">⏱️</div>
+              <h3>Time Attack</h3>
+              <p>Beat the clock challenge</p>
+              <div class="mode-badge difficulty">Hard</div>
+            </div>
+            <div class="mode-card" data-mode="moves-challenge">
+              <div class="mode-icon">🎯</div>
+              <h3>Moves Challenge</h3>
+              <p>Solve with minimal moves</p>
+              <div class="mode-badge difficulty">Expert</div>
+            </div>
+            <div class="mode-card" data-mode="picture-puzzle">
+              <div class="mode-icon">🖼️</div>
+              <h3>Picture Puzzle</h3>
+              <p>Reassemble beautiful images</p>
+              <div class="mode-badge">Premium</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn-primary" id="daily-challenge-btn">
+            <span class="btn-icon">📅</span>
+            Daily Challenge
+          </button>
+          <div id="daily-record" class="daily-record"></div>
+          <button class="btn-secondary" id="achievements-btn">
+            <span class="btn-icon">🏆</span>
+            Achievements
+          </button>
+        </div>
+      </section>
+
+      <!-- Game Screen -->
+      <section id="game-screen" class="screen">
+        <div class="game-header">
+          <div class="game-info">
+            <div class="mode-display" id="current-mode">Classic Mode</div>
+            <div class="difficulty-display" id="current-difficulty">Easy</div>
+          </div>
+        <div class="game-controls">
+            <button class="control-btn" id="pause-btn" aria-label="Pause">
+              <span class="icon">⏸️</span>
+            </button>
+            <button class="control-btn" id="undo-btn" aria-label="Undo">
+              <span class="icon">↩️</span>
+            </button>
+            <button class="control-btn" id="hint-btn" aria-label="Hint">
+              <span class="icon">💡</span>
+            </button>
+            <button class="control-btn" id="shuffle-btn" aria-label="Shuffle">
+              <span class="icon">🔀</span>
+            </button>
+            <button class="control-btn" id="change-image-btn" aria-label="Change Image" title="Change Picture">
+              <span class="icon">🖼️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="game-stats">
+          <div class="stat-box">
+            <div class="stat-label">Moves</div>
+            <div class="stat-value" id="moves-count">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time</div>
+            <div class="stat-value" id="timer-display">00:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Best</div>
+            <div class="stat-value" id="best-score">--</div>
+          </div>
+        </div>
+
+        <div class="game-board-container">
+          <div class="board-wrapper">
+            <div id="game-board" class="game-board"></div>
+            <div id="win-overlay" class="win-overlay hidden">
+              <div class="win-card">
+                <div class="win-emoji">🎉</div>
+                <h2>Puzzle Solved!</h2>
+                <p id="win-stats-text"></p>
+                <div class="win-actions">
+                  <button class="btn-secondary" id="play-again-btn">Play Again</button>
+                  <button class="btn-primary" id="next-puzzle-btn">Next Puzzle</button>
+                </div>
+              </div>
+            </div>
+            <div id="pause-overlay" class="pause-overlay hidden">
+              <div class="pause-card">
+                <div class="pause-icon">⏸️</div>
+                <h2>Game Paused</h2>
+                <div class="pause-actions">
+                  <button class="btn-primary" id="resume-btn">Resume</button>
+                  <button class="btn-secondary" id="restart-btn">Restart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <div class="difficulty-selector">
+            <label class="difficulty-label">Difficulty:</label>
+            <div class="difficulty-buttons">
+              <button class="diff-btn active" data-size="3">Easy</button>
+              <button class="diff-btn" data-size="4">Medium</button>
+              <button class="diff-btn" data-size="5">Hard</button>
+            </div>
+          </div>
+          
+          <div class="game-actions">
+            <button class="btn-secondary" id="settings-game-btn">Settings</button>
+            <button class="btn-primary" id="main-menu-btn">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section id="settings-screen" class="screen">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button class="back-btn" id="back-to-game-btn">← Back</button>
+        </div>
+
+        <div class="settings-content">
+          <div class="settings-group">
+            <h3>Gameplay</h3>
+            <div class="setting-item">
+              <label>Sound Effects</label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="sound-toggle" checked>
+                <span class="slider"></span>
+              </div>
+            </div>
+            <div class="setting-item">
+              <label>Vibration</label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="vibration-toggle" checked>
+                <span class="slider"></span>
+              </div>
+            </div>
+            <div class="setting-item">
+              <label>Animations</label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="animations-toggle" checked>
+                <span class="slider"></span>
+              </div>
+            </div>
+            <div class="setting-item">
+              <label>Auto-save Progress</label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="autosave-toggle" checked>
+                <span class="slider"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>Visual</h3>
+            <div class="setting-item">
+              <label>Theme</label>
+              <select id="theme-select">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="neon">Neon</option>
+                <option value="ocean">Ocean</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>Tile Style</label>
+              <select id="tile-style-select">
+                <option value="gradient">Gradient</option>
+                <option value="solid">Solid</option>
+                <option value="glass">Glass</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>Colorblind Mode</label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="colorblind-toggle">
+                <span class="slider"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>Advanced</h3>
+            <div class="setting-item">
+              <label>Reset Progress</label>
+              <button class="btn-danger" id="reset-progress-btn">Reset All Data</button>
+            </div>
+            <div class="setting-item">
+              <label>Export Data</label>
+              <button class="btn-secondary" id="export-data-btn">Download Backup</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Screen -->
+      <section id="stats-screen" class="screen">
+        <div class="stats-header">
+          <h2>Statistics</h2>
+          <button class="back-btn" id="back-to-home-btn">← Back</button>
+        </div>
+
+        <div class="stats-content">
+          <div class="stats-grid">
+            <div class="stat-card-large">
+              <div class="stat-icon">🎮</div>
+              <div class="stat-title">Total Games</div>
+              <div class="stat-number" id="stat-total-games">0</div>
+            </div>
+            <div class="stat-card-large">
+              <div class="stat-icon">🏆</div>
+              <div class="stat-title">Win Rate</div>
+              <div class="stat-number" id="stat-win-rate">0%</div>
+            </div>
+            <div class="stat-card-large">
+              <div class="stat-icon">⏱️</div>
+              <div class="stat-title">Best Time</div>
+              <div class="stat-number" id="stat-best-time">00:00</div>
+            </div>
+            <div class="stat-card-large">
+              <div class="stat-icon">🎯</div>
+              <div class="stat-title">Best Moves</div>
+              <div class="stat-number" id="stat-best-moves">0</div>
+            </div>
+          </div>
+
+          <div class="progress-chart">
+            <h3>Weekly Progress</h3>
+            <div class="chart-container">
+              <div class="chart-bar" data-day="Mon"></div>
+              <div class="chart-bar" data-day="Tue"></div>
+              <div class="chart-bar" data-day="Wed"></div>
+              <div class="chart-bar" data-day="Thu"></div>
+              <div class="chart-bar" data-day="Fri"></div>
+              <div class="chart-bar" data-day="Sat"></div>
+              <div class="chart-bar" data-day="Sun"></div>
+            </div>
+          </div>
+
+          <div class="mode-stats">
+            <h3>By Mode</h3>
+            <div class="mode-stats-grid">
+              <div class="mode-stat-item">
+                <span class="mode-name">Classic</span>
+                <span class="mode-value" id="stat-classic">0 games</span>
+              </div>
+              <div class="mode-stat-item">
+                <span class="mode-name">Time Attack</span>
+                <span class="mode-value" id="stat-time-attack">0 games</span>
+              </div>
+              <div class="mode-stat-item">
+                <span class="mode-name">Moves Challenge</span>
+                <span class="mode-value" id="stat-moves-challenge">0 games</span>
+              </div>
+              <div class="mode-stat-item">
+                <span class="mode-name">Picture Puzzle</span>
+                <span class="mode-value" id="stat-picture-puzzle">0 games</span>
+              </div>
+              <div class="mode-stat-item">
+                <span class="mode-name">Daily Challenge</span>
+                <span class="mode-value" id="stat-daily-challenge">0 games</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements Screen -->
+      <section id="achievements-screen" class="screen">
+        <div class="achievements-header">
+          <h2>Achievements</h2>
+          <button class="back-btn" id="back-to-home-achievements-btn">← Back</button>
+        </div>
+
+        <div class="achievements-content">
+          <div class="achievement-progress">
+            <div class="progress-ring" id="achievement-progress">
+              <svg viewBox="0 0 100 100">
+                <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="progress-ring" cx="50" cy="50" r="45"></circle>
+              </svg>
+              <div class="progress-text">
+                <span id="achievements-completed">0</span>/<span id="achievements-total">0</span>
+              </div>
+            </div>
+            <div class="progress-label">Achievements Unlocked</div>
+          </div>
+
+          <div class="achievements-grid" id="achievements-grid">
+            <!-- Achievements will be populated by JavaScript -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => console.log('SW registered'))
+          .catch(error => console.log('SW registration failed'));
+      });
+    }
+  </script>
+
+  <script src="performance.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

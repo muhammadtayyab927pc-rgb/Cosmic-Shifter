@@ -1,0 +1,34 @@
+# robots.txt for Puzzle Master Sliding Puzzle Game
+# https://www.puzzlemaster.com/robots.txt
+
+# Allow all robots to index all content
+User-agent: *
+Allow: /
+
+# Sitemap location (update with your actual sitemap URL)
+Sitemap: https://www.puzzlemaster.com/sitemap.xml
+
+# Crawl delay to be respectful to servers
+Crawl-delay: 1
+
+# Allow specific search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# Disallow crawling of admin or sensitive areas (if any)
+# User-agent: *
+# Disallow: /admin/
+# Disallow: /private/
+# Disallow: /temp/
+
+# Host directive (optional, specify preferred domain)
+# Host: www.puzzlemaster.com
